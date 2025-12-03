@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Science Explorer - PWA</title>
+    <meta name="description" content="Interactive science book exploring different branches of science">
+    <meta name="theme-color" content="#4a69bd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Science Explorer">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Install Prompt -->
+        <div class="install-prompt" id="installPrompt" style="display: none;">
+            <div class="install-content">
+                <span>📚 Install Science Explorer</span>
+                <button class="install-btn" onclick="installApp()">Install</button>
+                <button class="install-close" onclick="closeInstallPrompt()">×</button>
+            </div>
+        </div>
+
+        <!-- Logo Header -->
+        <div class="logo-header">
+            <div class="logo-container">
+                <div class="logo-image-container">
+                    <img src="590226484_824144463573629_5799067898924837890_n.jpg" alt="Scientia Compendium Logo" class="logo-image">
+                </div>
+                <h1 class="title">SCIENCE EXPLORER</h1>
+            </div>
+        </div>
+        
+        <div class="book">
+            <!-- Cover -->
+            <div class="page cover front active" id="cover-front">
+                <div class="page-content">
+                    <div class="cover-glow"></div>
+                    <h2 class="cover-title">SCIENCE EXPLORER</h2>
+                    
+                    <div class="science-categories-cover">
+                        <div class="science-category-cover" onclick="flipToPage(2)">
+                            <div class="category-visual biology-visual">
+                                <div class="category-emoji">🧬</div>
+                                <div class="floating-cell"></div>
+                                <div class="floating-cell"></div>
+                            </div>
+                            <span class="category-label">Biology</span>
+                            <div class="click-hint">Tap to explore</div>
+                        </div>
+                        
+                        <div class="science-category-cover" onclick="flipToPage(6)">
+                            <div class="category-visual chemistry-visual">
+                                <div class="category-emoji">🧪</div>
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                            </div>
+                            <span class="category-label">Chemistry</span>
+                            <div class="click-hint">Tap to explore</div>
+                        </div>
+                        
+                        <div class="science-category-cover" onclick="flipToPage(8)">
+                            <div class="category-visual earth-visual">
+                                <div class="category-emoji">🌍</div>
+                                <div class="rock-layer"></div>
+                                <div class="rock-layer"></div>
+                            </div>
+                            <span class="category-label">Earth Science</span>
+                            <div class="click-hint">Tap to explore</div>
+                        </div>
+                        
+                        <div class="science-category-cover" onclick="flipToPage(10)">
+                            <div class="category-visual physics-visual">
+                                <div class="category-emoji">⚛️</div>
+                                <div class="atom-ring"></div>
+                                <div class="atom-ring"></div>
+                            </div>
+                            <span class="category-label">Physics</span>
+                            <div class="click-hint">Tap to explore</div>
+                        </div>
+                    </div>
+                    
+                    <p class="cover-subtitle">Journey Through Scientific Branches</p>
+                    <button class="start-btn pulse" onclick="flipToPage(1)">
+                        <span>View Contents</span>
+                    </button>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 1 (Contents) -->
+            <div class="page" id="page1">
+                <div class="page-content">
+                    <h3 class="page-title">Table of Contents</h3>
+                    <ul class="contents-list">
+                        <li class="content-item" onclick="flipToPage(2)">
+                            <span class="topic">Biology</span>
+                            <span class="page-number">2-5</span>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(6)">
+                            <span class="topic">Chemistry</span>
+                            <span class="page-number">6-7</span>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(8)">
+                            <span class="topic">Earth Science</span>
+                            <span class="page-number">8-9</span>
+                        </li>
+                        <li class="content-item" onclick="flipToPage(10)">
+                            <span class="topic">Physics</span>
+                            <span class="page-number">10-11</span>
+                        </li>
+                    </ul>
+                    <div class="page-footer">Page 1</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biology Pages -->
+            <div class="page" id="page2">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Biology</h3>
+                        <div class="science-icon animate-float">🧬</div>
+                    </div>
+                    <p class="page-text">The study of life and living organisms, from microscopic cells to complex ecosystems.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Major Fields:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🔬</span> Molecular Biology</li>
+                            <li class="concept-item"><span class="bullet">🧬</span> Genetics</li>
+                            <li class="concept-item"><span class="bullet">🌿</span> Ecology</li>
+                            <li class="concept-item"><span class="bullet">🔍</span> Microbiology</li>
+                        </ul>
+                    </div>
+                    <div class="next-chapter" onclick="flipToPage(3)">
+                        Next: Cell Theory & Spontaneous Generation →
+                    </div>
+                    <div class="page-footer">Page 2</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cell Theory Introduction with Image -->
+            <div class="page" id="page3">
+                <div class="page-content">
+                    <h3 class="page-title">Cell Theory</h3>
+                    <p class="page-text">The fundamental concept that all living organisms are composed of cells.</p>
+                    
+                    <!-- Content Container with Scroll -->
+                    <div class="content-container">
+                        <!-- Image Section -->
+                        <div class="lesson-image-section">
+                            <div class="image-container">
+                                <img src="image/c589f183-239e-41dd-980e-a061e92e1139.jpg" 
+                                     alt="Science Explorer - Cell Theory Timeline" 
+                                     class="lesson-image">
+                                <div class="image-caption">Science Explorer Timeline</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Section -->
+                        <div class="timeline">
+                            <div class="timeline-header">Historical Development</div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">1668</div>
+                                <div class="timeline-content">
+                                    <strong>Francesco Redi</strong> - First to challenge spontaneous generation
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">1745</div>
+                                <div class="timeline-content">
+                                    <strong>John Needham</strong> - Believed in spontaneous generation
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">1765</div>
+                                <div class="timeline-content">
+                                    <strong>Lazzaro Spallanzani</strong> - Proved microbes came from air
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item highlight">
+                                <div class="timeline-year">1859</div>
+                                <div class="timeline-content">
+                                    <strong>Louis Pasteur</strong> - Swan-neck flask experiment disproved spontaneous generation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="page-navigation">
+                        <div class="next-chapter" onclick="flipToPage(4)">
+                            Continue: Spontaneous Generation Experiments →
+                        </div>
+                    </div>
+                    
+                    <div class="page-footer">Page 3</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spontaneous Generation Experiments -->
+            <div class="page" id="page4">
+                <div class="page-content">
+                    <h3 class="page-title">Spontaneous Generation</h3>
+                    
+                    <!-- Content Container -->
+                    <div class="content-container">
+                        <!-- Key Experiments -->
+                        <div class="experiment-section">
+                            <div class="experiment-card">
+                                <div class="experiment-title">Francesco Redi (1668)</div>
+                                <div class="experiment-content">
+                                    <strong>Experiment:</strong> Used jars with meat - some covered, some open<br>
+                                    <strong>Result:</strong> Maggots only appeared in open jars where flies could lay eggs<br>
+                                    <strong>Conclusion:</strong> Life doesn't arise from non-living matter
+                                </div>
+                            </div>
+                            
+                            <div class="experiment-card">
+                                <div class="experiment-title">John Needham (1745)</div>
+                                <div class="experiment-content">
+                                    <strong>Experiment:</strong> Boiled broth briefly and sealed it<br>
+                                    <strong>Result:</strong> Microbes still appeared<br>
+                                    <strong>Flaw:</strong> Didn't boil long enough to kill all microbes
+                                </div>
+                            </div>
+                            
+                            <div class="experiment-card">
+                                <div class="experiment-title">Lazzaro Spallanzani (1765)</div>
+                                <div class="experiment-content">
+                                    <strong>Experiment:</strong> Boiled broth longer and sealed it<br>
+                                    <strong>Result:</strong> No microbial growth in sealed flasks<br>
+                                    <strong>Conclusion:</strong> Microbes came from the air
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Pasteur's Experiment -->
+                        <div class="experiment-card highlight">
+                            <div class="experiment-title">Louis Pasteur (1859)</div>
+                            <div class="experiment-content">
+                                <strong>Swan-Neck Flask Experiment:</strong>
+                                <div class="experiment-diagram">
+                                    <div class="flask-diagram">
+                                        <div class="flask-neck">〰️</div>
+                                        <div class="flask-body">🫙</div>
+                                        <div class="flask-label">Swan-neck flask</div>
+                                    </div>
+                                </div>
+                                <strong>Key Points:</strong>
+                                <ul class="experiment-list">
+                                    <li>Let air in but kept microbes out</li>
+                                    <li>Broth stayed clear when neck intact</li>
+                                    <li>Contaminated only when neck broken</li>
+                                </ul>
+                            </div>
+                            <div class="experiment-result">
+                                <span class="result-tag success">Proved:</span> Life only comes from life (Omne vivum ex vivo)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="next-chapter" onclick="flipToPage(5)">
+                        Next: Principles of Cell Theory →
+                    </div>
+                    
+                    <div class="page-footer">Page 4</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pasteur's Experiment Details -->
+            <div class="page" id="page5">
+                <div class="page-content">
+                    <h3 class="page-title">Pasteur's Swan-Neck Flask (1859)</h3>
+                    
+                    <div class="experiment-card highlight">
+                        <div class="experiment-title">Louis Pasteur - The Final Proof</div>
+                        <div class="experiment-content">
+                            Used flasks with long "swan necks" that let air in but kept microbes out.
+                        </div>
+                        <div class="experiment-diagram">
+                            <div class="flask">🫙</div>
+                            <div class="swan-neck">〰️</div>
+                        </div>
+                        <div class="experiment-result">
+                            <span class="result-tag success">Result:</span> Broth stayed clear until neck was broken
+                        </div>
+                        <div class="experiment-conclusion">
+                            Disproved spontaneous generation permanently
+                        </div>
+                    </div>
+                    
+                    <div class="principle-box">
+                        <div class="principle-title">Principle Established</div>
+                        <div class="principle-content">
+                            <strong>"Omne vivum ex vivo"</strong><br>
+                            Life only comes from life
+                        </div>
+                    </div>
+                    
+                    <div class="page-footer">Page 5</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chemistry Pages -->
+            <div class="page" id="page6">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Chemistry</h3>
+                        <div class="science-icon animate-bounce">🧪</div>
+                    </div>
+                    <p class="page-text">The science of matter, its properties, and transformations through chemical reactions.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Main Branches:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">🌿</span> Organic Chemistry</li>
+                            <li class="concept-item"><span class="bullet">⚗️</span> Inorganic Chemistry</li>
+                            <li class="concept-item"><span class="bullet">📊</span> Physical Chemistry</li>
+                            <li class="concept-item"><span class="bullet">🔍</span> Analytical Chemistry</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 6</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page7">
+                <div class="page-content">
+                    <h3 class="page-title">Chemistry in Action</h3>
+                    <div class="reaction-animation">
+                        <div class="molecule">H₂O</div>
+                        <div class="plus">+</div>
+                        <div class="molecule">CO₂</div>
+                        <div class="arrow">→</div>
+                        <div class="molecule">H₂CO₃</div>
+                    </div>
+                    <p class="page-text">Chemistry explains how substances interact, combine, and transform in our daily lives.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>💎 Did you know?</strong> Diamonds and graphite are both made of carbon atoms, just arranged differently!
+                    </div>
+                    <div class="page-footer">Page 7</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earth Science Pages -->
+            <div class="page" id="page8">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Earth Science</h3>
+                        <div class="science-icon animate-float">🌍</div>
+                    </div>
+                    <p class="page-text">The study of the Earth, its materials, processes, and history spanning billions of years.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Subdisciplines:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">💎</span> Mineralogy</li>
+                            <li class="concept-item"><span class="bullet">🪨</span> Petrology</li>
+                            <li class="concept-item"><span class="bullet">🏔️</span> Structural Geology</li>
+                            <li class="concept-item"><span class="bullet">🦴</span> Paleontology</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 8</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page9">
+                <div class="page-content">
+                    <h3 class="page-title">Earth's Story</h3>
+                    <div class="rock-layers">
+                        <div class="layer"></div>
+                        <div class="layer"></div>
+                        <div class="layer"></div>
+                        <div class="fossil">🦖</div>
+                    </div>
+                    <p class="page-text">Geology reveals the dynamic history of our planet through rocks, fossils, and landforms.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>⏳ Did you know?</strong> The Earth is approximately 4.54 billion years old!
+                    </div>
+                    <div class="page-footer">Page 9</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Physics Pages -->
+            <div class="page" id="page10">
+                <div class="page-content">
+                    <div class="science-header">
+                        <h3 class="page-title">Physics</h3>
+                        <div class="science-icon animate-float">⚛️</div>
+                    </div>
+                    <p class="page-text">The study of matter, energy, and their interactions that govern our universe.</p>
+                    <div class="key-concepts">
+                        <h4 class="concept-title">Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li class="concept-item"><span class="bullet">⚡</span> Classical Mechanics</li>
+                            <li class="concept-item"><span class="bullet">🔥</span> Thermodynamics</li>
+                            <li class="concept-item"><span class="bullet">🧲</span> Electromagnetism</li>
+                            <li class="concept-item"><span class="bullet">🔮</span> Quantum Physics</li>
+                        </ul>
+                    </div>
+                    <div class="page-footer">Page 10</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page11">
+                <div class="page-content">
+                    <h3 class="page-title">Physics Insights</h3>
+                    <div class="animated-diagram">
+                        <div class="atom">
+                            <div class="nucleus"></div>
+                            <div class="electron"></div>
+                            <div class="electron"></div>
+                            <div class="electron"></div>
+                        </div>
+                    </div>
+                    <p class="page-text">Physics helps us understand the fundamental laws from subatomic particles to cosmic phenomena.</p>
+                    <div class="fun-fact slide-in">
+                        <strong>🌟 Did you know?</strong> The theory of relativity revolutionized our understanding of time and space!
+                    </div>
+                    <div class="page-footer">Page 11</div>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Cover -->
+            <div class="page cover back" id="cover-back">
+                <div class="page-content">
+                    <div class="cover-glow"></div>
+                    <h2 class="cover-title">The Adventure Continues</h2>
+                    <div class="closing-image">
+                        <div class="rotating-globe">🌍</div>
+                    </div>
+                    <p class="cover-subtitle">Keep exploring the wonders of science!</p>
+                    <button class="start-btn pulse" onclick="flipToPage(0)">
+                        <span>Read Again</span>
+                    </button>
+                    
+                    <!-- Back Button positioned at bottom -->
+                    <div class="bottom-navigation">
+                        <button class="back-to-cover-btn" onclick="flipToPage(0)">
+                            ← Back to Cover
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn prev-btn" onclick="previousPage()">
+                <span>← Previous</span>
+            </button>
+            <div class="page-indicator">
+                <span class="current-page" id="current-page">1</span>
+                <span class="total-pages">/ 12</span>
+            </div>
+            <button class="control-btn next-btn" onclick="nextPage()">
+                <span>Next →</span>
+            </button>
+        </div>
+
+        <div class="flip-hint">
+            <span class="hint-text">💡 Click on science categories to explore • PWA Ready!</span>
+        </div>
+
+        <!-- PWA Status -->
+        <div class="pwa-status" id="pwaStatus">
+            <span id="statusText">📱 App Ready</span>
+        </div>
+    </div>
+
+    <!-- Streak Modal -->
+    <div class="streak-modal" id="streakModal">
+        <div class="streak-content">
+            <button class="close-streak" onclick="closeStreakModal()">×</button>
+            <h3>🔥 Learning Streak</h3>
+            <div class="streak-info">
+                <div class="current-streak">
+                    <span class="streak-count" id="streakCount">0</span>
+                    <span class="streak-label">Day Streak</span>
+                </div>
+                <div class="streak-message" id="streakMessage">Start your science journey!</div>
+            </div>
+            <div class="streak-calendar" id="streakCalendar"></div>
+            <div class="streak-actions">
+                <button class="streak-btn" onclick="enableNotifications()">🔔 Enable Reminders</button>
+                <button class="streak-btn" onclick="closeStreakModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Streak Button -->
+    <button class="streak-floating-btn" onclick="openStreakModal()">
+        🔥 <span id="floatingStreakCount">0</span>
+    </button>
+
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.log('SW Registration Failed:', err));
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
